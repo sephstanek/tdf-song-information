@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Song Research — Tour de Fierce Vocal Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root {
+  --navy: #0d1b2e;
+  --navy-mid: #152236;
+  --navy-light: #1c2f48;
+  --navy-card: #192a40;
+  --copper: #b5721a;
+  --copper-light: #d4922a;
+  --copper-pale: #f0ddb8;
+  --copper-dim: rgba(181,114,26,0.18);
+  --white: #fdfaf5;
+  --white-dim: #e8e0cc;
+  --gray: #7a7060;
+  --gray-light: #b0a890;
+  --success: #1a6b3a;
+  --success-dim: rgba(26,107,58,0.15);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --r: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Blueprint grid */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(181,114,26,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(181,114,26,0.035) 1px,transparent 1px);
+  background-size:52px 52px;
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrap {
+  position:relative;
+  z-index:1;
+  max-width:900px;
+  margin:0 auto;
+  padding:32px 20px 80px;
+}
+
+/* ===== TAB NAV ===== */
+.tab-nav {
+  display:flex;
+  gap:4px;
+  margin-bottom:32px;
+  background:var(--navy-mid);
+  border:1px solid rgba(181,114,26,0.2);
+  border-radius:var(--r);
+  padding:6px;
+}
+.tab-btn {
+  flex:1;
+  font-family:var(--font-body);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:11px 8px;
+  border:none;
+  border-radius:7px;
+  cursor:pointer;
+  background:transparent;
+  color:var(--gray-light);
+  transition:all 0.2s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.tab-btn:hover{color:var(--white);background:rgba(181,114,26,0.08);}
+.tab-btn.active{background:var(--copper);color:var(--navy);font-weight:700;}
+.tab-icon{font-size:14px;}
+
+/* ===== VIEWS ===== */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ===== HEADER ===== */
+header {
+  text-align:center;
+  margin-bottom:36px;
+  padding-bottom:28px;
+  border-bottom:1px solid rgba(181,114,26,0.3);
+}
+.brand-lock{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;}
+.logo-mark{
+  width:40px;height:40px;
+  border:1.5px solid var(--copper);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);
+  font-size:16px;color:var(--copper);
+  letter-spacing:-1px;flex-shrink:0;
+}
+.brand-name{font-family:var(--font-display);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--copper-light);}
+header h1{font-family:var(--font-display);font-size:clamp(22px,4vw,34px);font-weight:400;color:var(--white);line-height:1.2;margin-bottom:6px;}
+header h1 em{color:var(--copper-light);font-style:italic;}
+header p{font-size:12px;color:var(--gray-light);max-width:500px;margin:0 auto;}
+
+/* ===== PROGRESS ===== */
+.progress-bar-wrap{
+  background:var(--navy-mid);
+  border:1px solid rgba(181,114,26,0.2);
+  border-radius:30px;
+  padding:12px 20px;
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:24px;
+}
+.prog-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--copper);white-space:nowrap;}
+.prog-track{flex:1;height:5px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--copper),var(--copper-light));border-radius:3px;transition:width 0.4s ease;width:0%;}
+.prog-pct{font-size:12px;font-weight:600;color:var(--copper-light);min-width:32px;text-align:right;}
+
+/* ===== PANELS ===== */
+.panel{
+  background:var(--navy-card);
+  border:1px solid rgba(181,114,26,0.22);
+  border-radius:var(--r);
+  margin-bottom:22px;
+  overflow:hidden;
+}
+.panel-hd{
+  background:rgba(181,114,26,0.1);
+  border-bottom:1px solid rgba(181,114,26,0.2);
+  padding:12px 20px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-num{
+  width:22px;height:22px;
+  border:1px solid var(--copper);border-radius:50%;
+  font-size:10px;font-weight:700;color:var(--copper);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.panel-hd h2{font-family:var(--font-display);font-size:14px;font-weight:400;color:var(--copper-light);letter-spacing:0.4px;}
+.badge{margin-left:auto;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:2px 8px;border-radius:20px;}
+.panel-body{padding:20px;}
+
+/* ===== FIELDS ===== */
+.grid{display:grid;gap:16px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:580px){.g2,.g3{grid-template-columns:1fr;}}
+
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--copper);font-weight:600;}
+.field input,.field textarea,.field select{
+  background:var(--navy-light);
+  border:1px solid rgba(181,114,26,0.25);
+  border-radius:6px;
+  color:var(--white);
+  font-family:var(--font-body);
+  font-size:13px;
+  padding:9px 12px;
+  outline:none;
+  transition:border-color 0.18s;
+  width:100%;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--copper-light);}
+.field input::placeholder,.field textarea::placeholder{color:rgba(138,128,112,0.65);font-style:italic;font-size:12px;}
+.field textarea{resize:vertical;min-height:80px;line-height:1.6;}
+.field select option{background:var(--navy);color:var(--white);}
+
+/* ===== VOICE TAGS ===== */
+.voice-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.voice-tag{
+  display:flex;align-items:center;gap:7px;
+  padding:7px 12px;
+  background:var(--navy-light);
+  border:1px solid rgba(181,114,26,0.2);
+  border-radius:6px;cursor:pointer;
+  font-size:12px;color:var(--gray-light);
+  transition:all 0.15s;user-select:none;
+}
+.voice-tag:hover{border-color:var(--copper);color:var(--white);}
+.voice-tag.on{border-color:var(--copper-light);background:rgba(181,114,26,0.14);color:var(--white);}
+.voice-tag input{display:none;}
+.vdot{width:7px;height:7px;border:1.5px solid var(--copper);border-radius:50%;flex-shrink:0;transition:background 0.15s;}
+.voice-tag.on .vdot{background:var(--copper-light);}
+
+/* ===== CHECKLIST ===== */
+.checklist{display:flex;flex-direction:column;gap:8px;}
+.chk-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 13px;
+  background:var(--navy-light);
+  border:1px solid rgba(181,114,26,0.12);
+  border-radius:8px;cursor:pointer;
+  transition:all 0.15s;
+}
+.chk-item:hover{background:rgba(181,114,26,0.07);border-color:rgba(181,114,26,0.28);}
+.chk-item.on{background:var(--success-dim);border-color:rgba(26,107,58,0.4);}
+.chk-item input{display:none;}
+.chk-box{
+  width:17px;height:17px;
+  border:1.5px solid var(--copper);border-radius:4px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+  transition:all 0.15s;
+}
+.chk-item.on .chk-box{background:var(--success);border-color:var(--success);}
+.chk-mark{font-size:10px;color:transparent;font-weight:700;}
+.chk-item.on .chk-mark{color:#fff;}
+.chk-label{font-size:12px;color:var(--white-dim);line-height:1.5;flex:1;}
+.chk-item.on .chk-label{color:var(--gray-light);text-decoration:line-through;text-decoration-color:rgba(138,128,112,0.45);}
+
+/* ===== STARS ===== */
+.star-row{display:flex;gap:5px;align-items:center;}
+.star{font-size:20px;cursor:pointer;color:rgba(181,114,26,0.22);transition:color 0.1s;user-select:none;}
+.star.on{color:var(--copper-light);}
+.star-lbl{font-size:11px;color:var(--gray);margin-left:8px;}
+
+/* ===== BUTTON ROW ===== */
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;justify-content:center;}
+.btn{
+  font-family:var(--font-body);font-size:11px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:12px 24px;border-radius:6px;border:none;cursor:pointer;
+  transition:all 0.18s;display:flex;align-items:center;gap:7px;
+}
+.btn-primary{background:var(--copper);color:var(--navy);}
+.btn-primary:hover{background:var(--copper-light);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--copper-light);border:1px solid var(--copper);}
+.btn-outline:hover{background:rgba(181,114,26,0.1);}
+.btn-ghost{background:transparent;color:var(--gray);border:1px solid rgba(255,255,255,0.1);}
+.btn-ghost:hover{background:rgba(255,255,255,0.04);color:var(--white-dim);}
+.btn-danger{background:transparent;color:#e05050;border:1px solid rgba(224,80,80,0.35);}
+.btn-danger:hover{background:rgba(224,80,80,0.08);}
+
+/* ===== STUDENT NAME PILL ===== */
+.student-pill {
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(181,114,26,0.12);
+  border:1px solid rgba(181,114,26,0.35);
+  border-radius:30px;
+  padding:5px 16px 5px 10px;
+  margin-top:10px;
+}
+.student-pill .pip {
+  width:7px;height:7px;background:var(--copper-light);border-radius:50%;flex-shrink:0;
+}
+.student-pill span {
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--copper-light);font-weight:600;
+}
+
+/* ===== ARCHIVE VIEW ===== */
+.archive-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:22px;flex-wrap:wrap;gap:12px;
+}
+.archive-header h2{font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--white);}
+.archive-header h2 span{color:var(--copper-light);font-style:italic;}
+.archive-count{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--copper);background:rgba(181,114,26,0.12);
+  border:1px solid rgba(181,114,26,0.3);
+  padding:5px 14px;border-radius:20px;
+}
+.archive-empty{
+  text-align:center;padding:60px 20px;
+  color:var(--gray);
+}
+.archive-empty .em-icon{font-size:40px;margin-bottom:12px;opacity:0.4;}
+.archive-empty p{font-size:13px;line-height:1.7;}
+
+.song-card{
+  background:var(--navy-card);
+  border:1px solid rgba(181,114,26,0.2);
+  border-radius:var(--r);
+  margin-bottom:14px;
+  overflow:hidden;
+  transition:border-color 0.2s;
+}
+.song-card:hover{border-color:rgba(181,114,26,0.45);}
+.song-card-hd{
+  padding:16px 20px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;
+  background:rgba(181,114,26,0.06);
+  border-bottom:1px solid transparent;
+  transition:background 0.15s;
+}
+.song-card.open .song-card-hd{border-bottom-color:rgba(181,114,26,0.18);}
+.song-card-hd:hover{background:rgba(181,114,26,0.1);}
+.song-num{
+  width:32px;height:32px;flex-shrink:0;
+  background:rgba(181,114,26,0.15);border:1px solid rgba(181,114,26,0.35);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:13px;color:var(--copper-light);
+}
+.song-card-info{flex:1;min-width:0;}
+.song-card-title{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.song-card-meta{font-size:11px;color:var(--gray-light);display:flex;gap:10px;flex-wrap:wrap;}
+.song-card-meta span{display:flex;align-items:center;gap:4px;}
+.song-date{font-size:10px;color:var(--gray);margin-left:auto;white-space:nowrap;}
+.chevron{font-size:12px;color:var(--gray);transition:transform 0.2s;margin-left:6px;}
+.song-card.open .chevron{transform:rotate(90deg);}
+
+.song-card-body{display:none;padding:20px;}
+.song-card.open .song-card-body{display:block;}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:480px){.detail-grid{grid-template-columns:1fr;}}
+.detail-item{}
+.detail-item .dk{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--copper);margin-bottom:3px;}
+.detail-item .dv{font-size:13px;color:var(--white-dim);line-height:1.5;}
+.detail-item .dv.long{font-size:12px;}
+.card-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+
+/* ===== ARCHIVE TOOLBAR ===== */
+.archive-toolbar{
+  display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;
+}
+.search-wrap{flex:1;min-width:200px;position:relative;}
+.search-wrap input{
+  width:100%;background:var(--navy-mid);
+  border:1px solid rgba(181,114,26,0.25);border-radius:6px;
+  color:var(--white);font-family:var(--font-body);font-size:13px;
+  padding:9px 12px 9px 36px;outline:none;
+  transition:border-color 0.18s;
+}
+.search-wrap input:focus{border-color:var(--copper);}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--gray);pointer-events:none;}
+
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--navy-light);border:1px solid var(--copper);
+  color:var(--white);font-size:12px;padding:10px 20px;
+  border-radius:30px;opacity:0;transition:all 0.3s;
+  z-index:9999;pointer-events:none;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== FOOTER ===== */
+.tdf-footer{
+  text-align:center;margin-top:48px;padding-top:24px;
+  border-top:1px solid rgba(181,114,26,0.18);
+}
+.tdf-footer p{font-family:var(--font-display);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(181,114,26,0.45);}
+.tdf-footer a{color:rgba(181,114,26,0.65);text-decoration:none;}
+.tdf-footer a:hover{color:var(--copper-light);}
+
+/* ===== PDF PRINT TARGET ===== */
+#pdf-target{display:none;}
+
+/* ===== PRINT ===== */
+@media print{
+  body{background:#fff;color:#000;}
+  body::before{display:none;}
+  .tab-nav,.btn-row,.progress-bar-wrap{display:none!important;}
+  .panel{border:1px solid #ccc;background:#fafafa;break-inside:avoid;}
+  .panel-hd{background:#f5ead8;}
+  .panel-hd h2{color:#7a4a0a;}
+  .field input,.field textarea,.field select{background:#fff;color:#000;border:1px solid #ccc;}
+  header h1{color:#000;}
+  header h1 em{color:#7a4a0a;}
+  @page{margin:0.65in;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-lock">
+      <div class="logo-mark">TDF</div>
+      <div class="brand-name">Tour de Fierce Vocal Coaching</div>
+    </div>
+    <h1>Musical Theater <em>Song Research</em></h1>
+    <p>Complete every section before your lesson. Great performances begin with deep research.</p>
+    <div style="margin-top:12px">
+      <div class="student-pill">
+        <div class="pip"></div>
+        <span id="student-display">Student</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('form')" id="tab-form">
+      <span class="tab-icon">✍️</span> Research Form
+    </button>
+    <button class="tab-btn" onclick="showTab('archive')" id="tab-archive">
+      <span class="tab-icon">📚</span> Song Archive
+      <span id="archive-badge" style="background:rgba(181,114,26,0.25);border-radius:10px;padding:1px 7px;font-size:10px;">0</span>
+    </button>
+  </div>
+
+  <!-- ======================== FORM VIEW ======================== -->
+  <div class="view active" id="view-form">
+
+    <!-- PROGRESS -->
+    <div class="progress-bar-wrap">
+      <span class="prog-label">Completion</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <span class="prog-pct" id="prog-pct">0%</span>
+    </div>
+
+    <!-- S1: THE SHOW -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">1</div><h2>The Show</h2><span class="badge">Required</span></div>
+      <div class="panel-body">
+        <div class="grid g2">
+          <div class="field"><label>Song Title</label><input type="text" id="f-song-title" placeholder='"Defying Gravity"' oninput="track()"></div>
+          <div class="field"><label>Musical / Show Title</label><input type="text" id="f-show" placeholder="e.g., Wicked" oninput="track()"></div>
+          <div class="field"><label>Year Opened on Broadway</label><input type="text" id="f-year" placeholder="e.g., 2003" oninput="track()"></div>
+          <div class="field"><label>Original Broadway Venue</label><input type="text" id="f-venue" placeholder="e.g., Gershwin Theatre" oninput="track()"></div>
+          <div class="field"><label>Book Written By</label><input type="text" id="f-book" placeholder="The playwright / librettist" oninput="track()"></div>
+          <div class="field"><label>Based On (source material, if any)</label><input type="text" id="f-source" placeholder="Novel, film, original, etc." oninput="track()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2: CREATIVE TEAM -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">2</div><h2>The Creative Team</h2><span class="badge">Required</span></div>
+      <div class="panel-body">
+        <div class="grid g2">
+          <div class="field"><label>Music Composed By</label><input type="text" id="f-composer" placeholder="Composer's full name" oninput="track()"></div>
+          <div class="field"><label>Lyrics Written By</label><input type="text" id="f-lyricist" placeholder="Lyricist (may be same as composer)" oninput="track()"></div>
+          <div class="field"><label>Original Director</label><input type="text" id="f-director" placeholder="Director of original production" oninput="track()"></div>
+          <div class="field"><label>Original Choreographer</label><input type="text" id="f-choreo" placeholder="If applicable" oninput="track()"></div>
+          <div class="field"><label>Original Producer(s)</label><input type="text" id="f-producer" placeholder="Lead producing entity" oninput="track()"></div>
+          <div class="field"><label>Music Director / Orchestrator</label><input type="text" id="f-md" placeholder="If you can find it" oninput="track()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3: THE CHARACTER -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">3</div><h2>The Character</h2><span class="badge">Required</span></div>
+      <div class="panel-body">
+        <div class="grid">
+          <div class="grid g2">
+            <div class="field"><label>Character Who Sings This Song</label><input type="text" id="f-character" placeholder="Full character name" oninput="track()"></div>
+            <div class="field"><label>Role in the Story</label><input type="text" id="f-role" placeholder="Protagonist, antagonist, supporting…" oninput="track()"></div>
+          </div>
+          <div class="field"><label>Who Is This Character? (biography)</label><textarea id="f-char-bio" placeholder="Background, personality, relationships, what drives them, where they come from, what they want most." oninput="track()"></textarea></div>
+          <div class="field"><label>Original Broadway Performer</label><input type="text" id="f-orig-performer" placeholder="Name of the originating performer" oninput="track()"></div>
+          <div class="field"><label>Other Notable Performers in This Role</label><textarea id="f-other-performers" placeholder="Other well-known productions, cast recordings, or actors" style="min-height:60px" oninput="track()"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4: SONG IN CONTEXT -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">4</div><h2>The Song in Context</h2><span class="badge">Required</span></div>
+      <div class="panel-body">
+        <div class="grid">
+          <div class="grid g3">
+            <div class="field"><label>Act & Scene</label><input type="text" id="f-act" placeholder="e.g., Act 1, Scene 4" oninput="track()"></div>
+            <div class="field"><label>Song Type</label>
+              <select id="f-song-type" oninput="track()">
+                <option value="">— Select —</option>
+                <option>I Am / I Want song</option>
+                <option>Eleven o'clock number</option>
+                <option>Charm song</option>
+                <option>Comedy / Patter song</option>
+                <option>Ballad</option>
+                <option>Up-tempo / Belt number</option>
+                <option>Duet / Trio / Ensemble</option>
+                <option>Reprise</option>
+                <option>Soliloquy</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>Solo or Ensemble?</label>
+              <select id="f-solo" oninput="track()">
+                <option value="">— Select —</option>
+                <option>Full solo</option>
+                <option>Solo with chorus</option>
+                <option>Duet</option>
+                <option>Small ensemble</option>
+                <option>Full company number</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>What just happened before this song? (Given Circumstances)</label><textarea id="f-before" placeholder="Describe the scene immediately preceding. What event or realization sets the song in motion?" oninput="track()"></textarea></div>
+          <div class="field"><label>Why does the character sing this? What is their objective?</label><textarea id="f-objective" placeholder="What does the character WANT in this moment? Be specific — avoid 'to express feelings.'" oninput="track()"></textarea></div>
+          <div class="field"><label>What is the character's emotional journey through the song?</label><textarea id="f-arc" placeholder="How does their emotional state shift from the first note to the last? What changes inside them?" oninput="track()"></textarea></div>
+          <div class="field"><label>Who is the character singing TO?</label><input type="text" id="f-to" placeholder="Another character, themselves, God, the audience, an imagined person…" oninput="track()"></div>
+          <div class="field"><label>What happens AFTER the song ends?</label><textarea id="f-after" placeholder="What is the result of this song in the story? What shifts? What decision is made?" style="min-height:65px" oninput="track()"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5: THE MUSIC -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">5</div><h2>The Music</h2><span class="badge">Required</span></div>
+      <div class="panel-body">
+        <div class="grid">
+          <div class="grid g3">
+            <div class="field"><label>Key(s)</label><input type="text" id="f-key" placeholder="e.g., Eb major" oninput="track()"></div>
+            <div class="field"><label>Time Signature</label><input type="text" id="f-time" placeholder="e.g., 4/4, 3/4" oninput="track()"></div>
+            <div class="field"><label>Tempo / Feel</label><input type="text" id="f-tempo" placeholder="e.g., Moderato, driving" oninput="track()"></div>
+          </div>
+          <div class="grid g2">
+            <div class="field"><label>Lowest Note Required</label><input type="text" id="f-low" placeholder="e.g., A3" oninput="track()"></div>
+            <div class="field"><label>Highest Note Required</label><input type="text" id="f-high" placeholder="e.g., Eb5 (or F5 belt)" oninput="track()"></div>
+          </div>
+          <div class="field"><label>Voice Type / Fach</label>
+            <div class="voice-grid" id="voice-grid">
+              <label class="voice-tag" onclick="toggleVoice(this)"><input type="checkbox" value="Soprano"><div class="vdot"></div>Soprano</label>
+              <label class="voice-tag" onclick="toggleVoice(this)"><input type="checkbox" value="Mezzo-soprano"><div class="vdot"></div>Mezzo-soprano</label>
+              <label class="voice-tag" onclick="toggleVoice(this)"><input type="checkbox" value="Contralto"><div class="vdot"></div>Contralto</label>
+              <label class="voice-tag" onclick="toggleVoice(this)"><input type="checkbox" value="Tenor"><div class="vdot"></div>Tenor</label>
+              <label class="voice-tag" onclick="toggleVoice(this)"><input type="checkbox" value="Baritone"><div class="vdot"></div>Baritone</label>
+              <label class="voice-tag" onclick="toggleVoice(this)"><input type="checkbox" value="Bass"><div class="vdot"></div>Bass</label>
+              <label class="voice-tag" onclick="toggleVoice(this)"><input type="checkbox" value="Belt"><div class="vdot"></div>Belt</label>
+              <label class="voice-tag" onclick="toggleVoice(this)"><input type="checkbox" value="Mix"><div class="vdot"></div>Mix</label>
+            </div>
+          </div>
+          <div class="field"><label>Notable Vocal / Technical Challenges</label><textarea id="f-challenges" placeholder="Sustained high notes, rapid diction, range leaps, stylistic demands, breath management…" oninput="track()"></textarea></div>
+          <div class="field"><label>Musical Style / Genre Influences</label><input type="text" id="f-style" placeholder="e.g., Pop-influenced Broadway, Golden Age operetta, jazz-infused…" oninput="track()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6: THE LYRICS -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">6</div><h2>The Lyrics</h2><span class="badge">Required</span></div>
+      <div class="panel-body">
+        <div class="grid">
+          <div class="field"><label>The Central / Most Important Lyric</label><textarea id="f-central-lyric" placeholder="What lyric captures the entire song's meaning? Write it out and explain WHY it is the most important." oninput="track()"></textarea></div>
+          <div class="field"><label>Words or References You Had to Look Up</label><textarea id="f-lookup" placeholder="List unfamiliar words, idioms, historical references, cultural allusions — and what you found." oninput="track()"></textarea></div>
+          <div class="field"><label>Rhyme Scheme & Lyrical Structure</label><input type="text" id="f-rhyme" placeholder="e.g., ABAB verse / AABB chorus, through-composed, internal rhyme…" oninput="track()"></div>
+          <div class="field"><label>How do the lyrics and music work together to tell the story?</label><textarea id="f-text-music" placeholder="Where does the music underline, contrast, or amplify the words? What does the composer do musically to serve the lyric?" oninput="track()"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S7: HISTORICAL CONTEXT -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">7</div><h2>Historical & Production Context</h2><span class="badge">Research</span></div>
+      <div class="panel-body">
+        <div class="grid">
+          <div class="field"><label>Cultural / Historical Context When This Show Was Created</label><textarea id="f-context" placeholder="What was happening in America or the world? How might that have shaped the themes?" oninput="track()"></textarea></div>
+          <div class="field"><label>Major Awards This Show Received</label><input type="text" id="f-awards" placeholder="Tony Awards, Pulitzer, Drama Desk, Olivier, etc." oninput="track()"></div>
+          <div class="field"><label>Notable Productions, Revivals, or Adaptations</label><textarea id="f-revivals" placeholder="Major revivals, international productions, film versions — what was different?" style="min-height:65px" oninput="track()"></textarea></div>
+          <div class="field"><label>Recommended Cast Recording or Film to Study</label><input type="text" id="f-recording" placeholder="Which recording do you recommend, and why?" oninput="track()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S8: PERSONAL WORK -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">8</div><h2>Your Personal Work</h2><span class="badge">Reflection</span></div>
+      <div class="panel-body">
+        <div class="grid">
+          <div class="field"><label>Why did you choose this song?</label><textarea id="f-why" placeholder="What drew you to it? What excites or challenges you about performing it?" oninput="track()"></textarea></div>
+          <div class="field"><label>How does this character's experience connect to something real in your own life?</label><textarea id="f-connect" placeholder="Find the genuine emotional bridge between you and this character. What do you understand about how they feel?" oninput="track()"></textarea></div>
+          <div class="field"><label>What will be the hardest part of performing this song well?</label><textarea id="f-hard" placeholder="Be honest — technical, emotional, or interpretive challenges." oninput="track()"></textarea></div>
+          <div class="field"><label>Questions to bring to your lesson with Joe Joe</label><textarea id="f-questions" placeholder="Write out your questions before you arrive." oninput="track()"></textarea></div>
+          <div class="field"><label>Rate how thoroughly you've researched this song</label>
+            <div class="star-row" id="stars">
+              <span class="star" onclick="setStars(1)">★</span>
+              <span class="star" onclick="setStars(2)">★</span>
+              <span class="star" onclick="setStars(3)">★</span>
+              <span class="star" onclick="setStars(4)">★</span>
+              <span class="star" onclick="setStars(5)">★</span>
+              <span class="star-lbl" id="star-lbl">Not yet rated</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S9: CHECKLIST -->
+    <div class="panel">
+      <div class="panel-hd"><div class="sec-num">9</div><h2>Pre-Lesson Checklist</h2><span class="badge">Before You Arrive</span></div>
+      <div class="panel-body">
+        <div class="checklist">
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I have listened to at least one professional cast recording of this song all the way through.</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I have listened to an alternative recording — a different production, performer, or arrangement.</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I can sing or speak all the words without looking at the sheet music.</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I have read the full libretto or script (or as much as I can access) to understand the full context.</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I can say in one sentence what my character WANTS in this song.</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I have looked up every word or reference I didn't immediately understand.</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I have filled out every Required section of this research form.</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I have my sheet music in the correct key (or confirmed the key with Joe Joe).</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I have at least two questions ready to ask at my lesson.</span></label>
+          <label class="chk-item" onclick="toggleChk(this)"><input type="checkbox"><div class="chk-box"><span class="chk-mark">✓</span></div><span class="chk-label">I have watched at least one video performance of this song (live stage footage or professional recording).</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM BUTTONS -->
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="submitToArchive()">📚 Save to Archive</button>
+      <button class="btn btn-outline" onclick="downloadPDF()">⬇ Download PDF</button>
+      <button class="btn btn-ghost" onclick="clearForm()">↺ Reset Form</button>
+    </div>
+
+  </div><!-- /view-form -->
+
+  <!-- ======================== ARCHIVE VIEW ======================== -->
+  <div class="view" id="view-archive">
+    <div class="archive-header">
+      <h2>Song <span>Archive</span></h2>
+      <span class="archive-count" id="archive-count">0 songs</span>
+    </div>
+    <div class="archive-toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search by song or show…" oninput="renderArchive()">
+      </div>
+      <button class="btn btn-ghost" onclick="exportArchive()" style="white-space:nowrap">⬇ Export Archive</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('import-file').click()" style="white-space:nowrap">⬆ Import Archive</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importArchive(event)">
+    </div>
+    <div id="archive-list"></div>
+  </div><!-- /view-archive -->
+
+  <!-- FOOTER -->
+  <div class="tdf-footer">
+    <p>Tour de Fierce Vocal Coaching &nbsp;·&nbsp; <a href="https://tourdefierce.vip" target="_blank">tourdefierce.vip</a></p>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- HIDDEN PDF TARGET -->
+<div id="pdf-target"></div>
+
+<div id="toast"></div>
+
+<script>
+// ===== STATE =====
+let starCount = 0;
+let STUDENT_NAME = 'Student';
+let STORAGE_KEY = 'tdf_archive_v2';
+let DRAFT_KEY = 'tdf_draft_v2';
+
+// Read student name from URL param
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get('student') || params.get('name') || '';
+  if (raw.trim()) {
+    STUDENT_NAME = raw.trim();
+    // Namespace storage keys per student so archives never collide
+    const slug = STUDENT_NAME.toLowerCase().replace(/[^a-z0-9]/g,'_');
+    STORAGE_KEY = 'tdf_archive_v2_' + slug;
+    DRAFT_KEY = 'tdf_draft_v2_' + slug;
+  }
+})();
+
+const STAR_LABELS = ['','Just started — more work needed','Some research done','Good effort — nearly complete','Strong research — well prepared','Fully researched — ready to perform!'];
+
+// ===== TABS =====
+function showTab(t) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + t).classList.add('active');
+  document.getElementById('tab-' + t).classList.add('active');
+  if (t === 'archive') renderArchive();
+}
+
+// ===== VOICE TAGS =====
+function toggleVoice(el) { el.classList.toggle('on'); track(); }
+
+// ===== CHECKLIST =====
+function toggleChk(el) {
+  const cb = el.querySelector('input[type=checkbox]');
+  cb.checked = !cb.checked;
+  el.classList.toggle('on', cb.checked);
+  track();
+}
+
+// ===== STARS =====
+function setStars(n) {
+  starCount = n;
+  document.querySelectorAll('#stars .star').forEach((s,i) => s.classList.toggle('on', i < n));
+  document.getElementById('star-lbl').textContent = STAR_LABELS[n];
+  track();
+}
+
+// ===== PROGRESS =====
+function track() {
+  const inputs = document.querySelectorAll('#view-form input[type=text], #view-form textarea, #view-form select');
+  let filled = 0;
+  inputs.forEach(el => { if (el.value && el.value.trim() && el.value !== '— Select —') filled++; });
+  const checks = document.querySelectorAll('#view-form .chk-item input[type=checkbox]');
+  let checked = 0; checks.forEach(c => { if (c.checked) checked++; });
+  const voices = document.querySelectorAll('#voice-grid .voice-tag.on').length;
+  const total = inputs.length + checks.length + 1 + (voices > 0 ? 1 : 0);
+  const done = filled + checked + (starCount > 0 ? 1 : 0) + (voices > 0 ? 1 : 0);
+  const pct = Math.min(100, Math.round((done / total) * 100));
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  saveDraft();
+}
+
+// ===== GATHER FORM DATA =====
+function gatherData() {
+  const voices = [...document.querySelectorAll('#voice-grid .voice-tag.on input')].map(i => i.value);
+  const checks = [...document.querySelectorAll('#view-form .chk-item')].map(el => ({
+    label: el.querySelector('.chk-label').textContent,
+    checked: el.querySelector('input').checked
+  }));
+  return {
+    songTitle: v('f-song-title'), show: v('f-show'), year: v('f-year'),
+    venue: v('f-venue'), book: v('f-book'), source: v('f-source'),
+    composer: v('f-composer'), lyricist: v('f-lyricist'), director: v('f-director'),
+    choreo: v('f-choreo'), producer: v('f-producer'), md: v('f-md'),
+    character: v('f-character'), role: v('f-role'), charBio: v('f-char-bio'),
+    origPerformer: v('f-orig-performer'), otherPerformers: v('f-other-performers'),
+    act: v('f-act'), songType: v('f-song-type'), solo: v('f-solo'),
+    before: v('f-before'), objective: v('f-objective'), arc: v('f-arc'),
+    to: v('f-to'), after: v('f-after'),
+    key: v('f-key'), time: v('f-time'), tempo: v('f-tempo'),
+    lowNote: v('f-low'), highNote: v('f-high'), voices,
+    challenges: v('f-challenges'), style: v('f-style'),
+    centralLyric: v('f-central-lyric'), lookup: v('f-lookup'),
+    rhyme: v('f-rhyme'), textMusic: v('f-text-music'),
+    context: v('f-context'), awards: v('f-awards'),
+    revivals: v('f-revivals'), recording: v('f-recording'),
+    why: v('f-why'), connect: v('f-connect'), hard: v('f-hard'),
+    questions: v('f-questions'), stars: starCount,
+    checklist: checks,
+    savedAt: new Date().toISOString()
+  };
+}
+
+function v(id) { return document.getElementById(id)?.value || ''; }
+
+// ===== POPULATE FORM =====
+function populateForm(d) {
+  const s = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+  s('f-song-title',d.songTitle); s('f-show',d.show); s('f-year',d.year);
+  s('f-venue',d.venue); s('f-book',d.book); s('f-source',d.source);
+  s('f-composer',d.composer); s('f-lyricist',d.lyricist); s('f-director',d.director);
+  s('f-choreo',d.choreo); s('f-producer',d.producer); s('f-md',d.md);
+  s('f-character',d.character); s('f-role',d.role); s('f-char-bio',d.charBio);
+  s('f-orig-performer',d.origPerformer); s('f-other-performers',d.otherPerformers);
+  s('f-act',d.act); s('f-song-type',d.songType); s('f-solo',d.solo);
+  s('f-before',d.before); s('f-objective',d.objective); s('f-arc',d.arc);
+  s('f-to',d.to); s('f-after',d.after);
+  s('f-key',d.key); s('f-time',d.time); s('f-tempo',d.tempo);
+  s('f-low',d.lowNote); s('f-high',d.highNote);
+  s('f-challenges',d.challenges); s('f-style',d.style);
+  s('f-central-lyric',d.centralLyric); s('f-lookup',d.lookup);
+  s('f-rhyme',d.rhyme); s('f-text-music',d.textMusic);
+  s('f-context',d.context); s('f-awards',d.awards);
+  s('f-revivals',d.revivals); s('f-recording',d.recording);
+  s('f-why',d.why); s('f-connect',d.connect); s('f-hard',d.hard);
+  s('f-questions',d.questions);
+  // voices
+  document.querySelectorAll('#voice-grid .voice-tag').forEach(el => {
+    const val = el.querySelector('input').value;
+    el.classList.toggle('on', (d.voices||[]).includes(val));
+  });
+  // checklist
+  if (d.checklist) {
+    document.querySelectorAll('#view-form .chk-item').forEach((el, i) => {
+      if (d.checklist[i]) {
+        el.querySelector('input').checked = d.checklist[i].checked;
+        el.classList.toggle('on', d.checklist[i].checked);
+      }
+    });
+  }
+  // stars
+  setStars(d.stars || 0);
+  track();
+}
+
+// ===== DRAFT AUTO-SAVE =====
+function saveDraft() {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(gatherData())); } catch(e){}
+}
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (raw) populateForm(JSON.parse(raw));
+  } catch(e){}
+}
+
+// ===== ARCHIVE =====
+function getArchive() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e){ return []; }
+}
+function saveArchive(arr) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch(e){}
+}
+function updateBadge() {
+  const n = getArchive().length;
+  document.getElementById('archive-badge').textContent = n;
+  const el = document.getElementById('archive-count');
+  if (el) el.textContent = n + ' song' + (n !== 1 ? 's' : '');
+}
+
+function submitToArchive() {
+  const d = gatherData();
+  if (!d.songTitle.trim()) { toast('Please enter a song title first.'); return; }
+  const archive = getArchive();
+  // Check if updating existing
+  const existing = archive.findIndex(s => s.songTitle.toLowerCase() === d.songTitle.toLowerCase() && s.show.toLowerCase() === d.show.toLowerCase());
+  if (existing >= 0) {
+    if (!confirm(`"${d.songTitle}" is already in your archive. Replace it with this version?`)) return;
+    archive[existing] = d;
+  } else {
+    archive.unshift(d);
+  }
+  saveArchive(archive);
+  updateBadge();
+  toast('✓ Saved to archive — ' + (d.songTitle || 'Untitled'));
+}
+
+// ===== RENDER ARCHIVE =====
+function renderArchive() {
+  const archive = getArchive();
+  updateBadge();
+  const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+  const filtered = archive.filter(s =>
+    (s.songTitle||'').toLowerCase().includes(query) ||
+    (s.show||'').toLowerCase().includes(query) ||
+    (s.character||'').toLowerCase().includes(query)
+  );
+  const el = document.getElementById('archive-list');
+  if (!filtered.length) {
+    el.innerHTML = `<div class="archive-empty"><div class="em-icon">🎭</div><p>${archive.length ? 'No songs match that search.' : 'No songs archived yet.<br>Fill out the research form and hit <strong>Save to Archive</strong>.'}</p></div>`;
+    return;
+  }
+  el.innerHTML = filtered.map((s, i) => {
+    const date = s.savedAt ? new Date(s.savedAt).toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'}) : '';
+    const stars = s.stars ? '★'.repeat(s.stars) + '☆'.repeat(5 - s.stars) : '';
+    return `<div class="song-card" id="card-${i}">
+      <div class="song-card-hd" onclick="toggleCard(${i})">
+        <div class="song-num">${i + 1}</div>
+        <div class="song-card-info">
+          <div class="song-card-title">${s.songTitle || 'Untitled'}</div>
+          <div class="song-card-meta">
+            ${s.show ? `<span>🎭 ${s.show}</span>` : ''}
+            ${s.character ? `<span>👤 ${s.character}</span>` : ''}
+            ${stars ? `<span style="color:var(--copper-light);letter-spacing:1px">${stars}</span>` : ''}
+          </div>
+        </div>
+        <span class="song-date">${date}</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="song-card-body">
+        <div class="detail-grid">
+          ${row('Composer', s.composer)}
+          ${row('Lyricist', s.lyricist)}
+          ${row('Act & Scene', s.act)}
+          ${row('Song Type', s.songType)}
+          ${row('Original Performer', s.origPerformer)}
+          ${row('Vocal Range', s.lowNote && s.highNote ? s.lowNote + ' – ' + s.highNote : (s.lowNote || s.highNote || ''))}
+          ${row('Voice Type', (s.voices||[]).join(', '))}
+          ${row('Key', s.key)}
+        </div>
+        ${s.objective ? `<div class="detail-item" style="margin-bottom:10px"><div class="dk">Objective</div><div class="dv long">${esc(s.objective)}</div></div>` : ''}
+        ${s.questions ? `<div class="detail-item"><div class="dk">Questions for Joe Joe</div><div class="dv long">${esc(s.questions)}</div></div>` : ''}
+        <div class="card-actions">
+          <button class="btn btn-outline" style="font-size:10px;padding:9px 16px" onclick="loadIntoForm(${i})">✏️ Load & Edit</button>
+          <button class="btn btn-ghost" style="font-size:10px;padding:9px 16px" onclick="downloadSingle(${i})">⬇ Download PDF</button>
+          <button class="btn btn-danger" style="font-size:10px;padding:9px 16px" onclick="deleteSong(${i})">🗑 Delete</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function row(k, v) {
+  if (!v) return '';
+  return `<div class="detail-item"><div class="dk">${k}</div><div class="dv">${esc(v)}</div></div>`;
+}
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+
+function toggleCard(i) {
+  const el = document.getElementById('card-' + i);
+  el.classList.toggle('open');
+}
+
+function loadIntoForm(i) {
+  const archive = getArchive();
+  const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+  const filtered = archive.filter(s =>
+    (s.songTitle||'').toLowerCase().includes(query) ||
+    (s.show||'').toLowerCase().includes(query) ||
+    (s.character||'').toLowerCase().includes(query)
+  );
+  populateForm(filtered[i]);
+  showTab('form');
+  window.scrollTo(0,0);
+  toast('Loaded: ' + (filtered[i].songTitle || 'Untitled'));
+}
+
+function deleteSong(i) {
+  const archive = getArchive();
+  const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+  const filtered = archive.filter(s =>
+    (s.songTitle||'').toLowerCase().includes(query) ||
+    (s.show||'').toLowerCase().includes(query) ||
+    (s.character||'').toLowerCase().includes(query)
+  );
+  const song = filtered[i];
+  if (!confirm(`Delete "${song.songTitle}" from your archive? This cannot be undone.`)) return;
+  const realIdx = archive.findIndex(s => s.savedAt === song.savedAt && s.songTitle === song.songTitle);
+  if (realIdx >= 0) archive.splice(realIdx, 1);
+  saveArchive(archive);
+  renderArchive();
+  toast('Deleted: ' + (song.songTitle || 'Untitled'));
+}
+
+// ===== EXPORT / IMPORT ===
+function exportArchive() {
+  const archive = getArchive();
+  if (!archive.length) { toast('No songs to export yet.'); return; }
+  const blob = new Blob([JSON.stringify(archive, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const slug = STUDENT_NAME.toLowerCase().replace(/[^a-z0-9]/g,'-');
+  a.href = url; a.download = 'tdf-archive-' + slug + '.json';
+  a.click(); URL.revokeObjectURL(url);
+  toast('Archive exported!');
+}
+
+function importArchive(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!Array.isArray(data)) { toast('Invalid archive file.'); return; }
+      if (!confirm(`Import ${data.length} song(s)? This will merge with your existing archive.`)) return;
+      const existing = getArchive();
+      const merged = [...data, ...existing];
+      saveArchive(merged);
+      renderArchive();
+      toast(`Imported ${data.length} song(s)!`);
+    } catch(err){ toast('Could not read file.'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+// ===== PDF DOWNLOAD =====
+function buildPDFHTML(d) {
+  const starStr = d.stars ? '★'.repeat(d.stars) + '☆'.repeat(5 - d.stars) : 'Not rated';
+  const checklistHTML = (d.checklist||[]).map(c =>
+    `<div style="display:flex;gap:8px;margin-bottom:6px;align-items:flex-start">
+      <span style="color:${c.checked?'#1a6b3a':'#aaa'};font-weight:700;flex-shrink:0">${c.checked ? '✓' : '○'}</span>
+      <span style="color:${c.checked?'#000':'#666'};${c.checked?'text-decoration:line-through':''};font-size:12px">${c.label}</span>
+    </div>`
+  ).join('');
+  const sec = (title, content) => content ? `
+    <div style="margin-bottom:18px">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b5721a;margin-bottom:4px;font-weight:700">${title}</div>
+      <div style="font-size:12px;color:#1a1a1a;line-height:1.6;white-space:pre-wrap">${content}</div>
+    </div>` : '';
+  return `
+    <div style="font-family:'Playfair Display',Georgia,serif;max-width:680px;margin:0 auto;padding:40px 40px 60px;color:#1a1a1a;background:#fdfaf5">
+      <div style="text-align:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1.5px solid #b5721a">
+        <div style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#b5721a;margin-bottom:6px">Tour de Fierce Vocal Coaching</div>
+        <div style="font-size:26px;font-weight:400;margin-bottom:6px">Musical Theater Song Research</div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#f5ead8;border:1px solid #d4922a;border-radius:20px;padding:4px 16px;margin-bottom:8px">
+          <div style="width:6px;height:6px;background:#b5721a;border-radius:50%"></div>
+          <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7a4a0a;font-weight:700">${esc(STUDENT_NAME)}</span>
+        </div>
+        <div style="font-size:13px;color:#666">Completed: ${new Date(d.savedAt||Date.now()).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</div>
+      </div>
+      <div style="background:#f5ead8;border:1px solid #d4922a;border-radius:8px;padding:16px 20px;margin-bottom:24px">
+        <div style="font-size:22px;font-weight:700;color:#1a1a1a">${d.songTitle||'Untitled'}</div>
+        <div style="font-size:14px;color:#7a4a0a;margin-top:2px">${d.show||''}${d.year?' ('+d.year+')':''}</div>
+        <div style="font-size:12px;color:#666;margin-top:4px">Character: ${d.character||'—'} &nbsp;·&nbsp; ${d.act||''} &nbsp;·&nbsp; ${starStr}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">The Show</div>
+          ${sec('Show',d.show)} ${sec('Year',d.year)} ${sec('Venue',d.venue)} ${sec('Book',d.book)} ${sec('Based On',d.source)}
+          <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin:16px 0 12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">Creative Team</div>
+          ${sec('Composer',d.composer)} ${sec('Lyricist',d.lyricist)} ${sec('Director',d.director)} ${sec('Choreographer',d.choreo)} ${sec('Producer',d.producer)} ${sec('Music Director',d.md)}
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">The Music</div>
+          ${sec('Key',d.key)} ${sec('Time Signature',d.time)} ${sec('Tempo',d.tempo)} ${sec('Vocal Range',d.lowNote&&d.highNote?d.lowNote+' – '+d.highNote:'')} ${sec('Voice Type',(d.voices||[]).join(', '))} ${sec('Style',d.style)}
+          <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin:16px 0 12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">The Character</div>
+          ${sec('Character',d.character)} ${sec('Role',d.role)} ${sec('Original Performer',d.origPerformer)}
+        </div>
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">Song in Context</div>
+        ${sec('Act & Scene',d.act)} ${sec('Song Type',d.songType)} ${sec('Who They Sing To',d.to)}
+        ${sec('Character Biography',d.charBio)}
+        ${sec('Given Circumstances (before the song)',d.before)}
+        ${sec('Character Objective',d.objective)}
+        ${sec('Emotional Arc',d.arc)}
+        ${sec('After the Song',d.after)}
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">The Lyrics</div>
+        ${sec('Central Lyric',d.centralLyric)} ${sec('Words / References Looked Up',d.lookup)} ${sec('Rhyme Scheme',d.rhyme)} ${sec('Music & Text Relationship',d.textMusic)}
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">Vocal Challenges</div>
+        ${sec('Technical Challenges',d.challenges)}
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">Historical Context</div>
+        ${sec('Cultural Context',d.context)} ${sec('Awards',d.awards)} ${sec('Productions & Revivals',d.revivals)} ${sec('Recommended Recording',d.recording)}
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">Personal Work</div>
+        ${sec('Why I Chose This Song',d.why)} ${sec('Personal Connection',d.connect)} ${sec('Biggest Challenge',d.hard)} ${sec('Questions for Joe Joe',d.questions)}
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-size:13px;font-weight:700;color:#b5721a;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;border-bottom:1px solid #e0d0b0;padding-bottom:6px">Pre-Lesson Checklist</div>
+        ${checklistHTML}
+      </div>
+      <div style="margin-top:32px;padding-top:16px;border-top:1px solid #d4922a;text-align:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b5721a">
+        Tour de Fierce Vocal Coaching &nbsp;·&nbsp; tourdefierce.vip
+      </div>
+    </div>`;
+}
+
+function downloadPDF() {
+  const d = gatherData();
+  if (!d.songTitle.trim()) { toast('Please enter a song title first.'); return; }
+  generatePDF(d, d.songTitle + ' — TDF Research');
+}
+
+function downloadSingle(i) {
+  const archive = getArchive();
+  const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+  const filtered = archive.filter(s =>
+    (s.songTitle||'').toLowerCase().includes(query) ||
+    (s.show||'').toLowerCase().includes(query) ||
+    (s.character||'').toLowerCase().includes(query)
+  );
+  generatePDF(filtered[i], (filtered[i].songTitle || 'Song') + ' — TDF Research');
+}
+
+function generatePDF(d, filename) {
+  const target = document.getElementById('pdf-target');
+  target.innerHTML = buildPDFHTML(d);
+  target.style.display = 'block';
+  toast('Generating PDF…');
+  const opt = {
+    margin: 0,
+    filename: filename.replace(/[^a-z0-9 \-]/gi,'_') + '.pdf',
+    image: {type:'jpeg', quality:0.95},
+    html2canvas: {scale:2, useCORS:true},
+    jsPDF: {unit:'in', format:'letter', orientation:'portrait'}
+  };
+  html2pdf().set(opt).from(target).save().then(() => {
+    target.style.display = 'none';
+    target.innerHTML = '';
+    toast('PDF downloaded!');
+  });
+}
+
+// ===== CLEAR FORM =====
+function clearForm() {
+  if (!confirm('Reset the form? Your archive is safe — only the current form will clear.')) return;
+  document.querySelectorAll('#view-form input[type=text], #view-form textarea').forEach(el => el.value = '');
+  document.querySelectorAll('#view-form select').forEach(el => el.selectedIndex = 0);
+  document.querySelectorAll('#view-form .chk-item').forEach(el => {
+    el.querySelector('input').checked = false;
+    el.classList.remove('on');
+  });
+  document.querySelectorAll('#voice-grid .voice-tag').forEach(el => el.classList.remove('on'));
+  setStars(0);
+  try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
+  track();
+  toast('Form cleared — archive is safe');
+}
+
+// ===== TOAST =====
+function toast(msg, dur=2800) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ===== INIT =====
+window.addEventListener('load', () => {
+  // Set student name in UI
+  document.getElementById('student-display').textContent = STUDENT_NAME;
+  document.title = STUDENT_NAME + ' — Song Research · Tour de Fierce';
+  loadDraft();
+  updateBadge();
+  track();
+});
+</script>
+</body>
+</html>
